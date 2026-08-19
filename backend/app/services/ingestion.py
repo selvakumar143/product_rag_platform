@@ -27,7 +27,13 @@ def ingest(raw):
     tags, colors, sizes = lst(raw.get('tags')), lst(raw.get('colors')), lst(
         raw.get('sizes'))
     clean = clean_html(raw.get('body_html'))
-    text = f'Product Title:\n{title}\nBrand:\n{raw.get("vendor", "")}\nProduct Type:\n{raw.get("product_type", "")}\nDescription:\n{clean}\nTags:\n{", ".join(tags)}'
+    text = (
+        f'Product Title:\n{title}\n'
+        f'Brand:\n{raw.get("vendor", "")}\n'
+        f'Product Type:\n{raw.get("product_type", "")}\n'
+        f'Description:\n{clean}\n'
+        f'Tags:\n{", ".join(tags)}'
+    )
     p = Product.query.filter_by(external_id=eid).first() or Product(
         external_id=eid)
     db.session.add(p)

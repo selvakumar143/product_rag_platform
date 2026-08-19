@@ -8,8 +8,11 @@ app = create_app()
 products = [{
     'id': '9464383865088',
     'title': 'Ultimate Sailor Pants',
-    'body_html':
-    '<p>Crafted from CloudSoft fabric, this high-rise straight-leg silhouette offers soft, stretchy comfort. Suitable for travel, walking and work wear.</p>',
+    'body_html': (
+        '<p>Crafted from CloudSoft fabric, this high-rise straight-leg '
+        'silhouette offers soft, stretchy comfort. Suitable for travel, '
+        'walking and work wear.</p>'
+    ),
     'vendor': 'BlissClub',
     'product_type': 'Sailor Pants',
     'handle': 'ultimate-sailor-pants',
