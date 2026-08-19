@@ -13,10 +13,10 @@ def client():
         'host': host,
         'port': int(port)
     }],
-                      http_auth=(user, pw) if user else None,
-                      use_ssl=scheme == 'https',
-                      verify_certs=False,
-                      ssl_show_warn=False)
+        http_auth=(user, pw) if user else None,
+        use_ssl=scheme == 'https',
+        verify_certs=False,
+        ssl_show_warn=False)
 
 
 def index():
@@ -26,7 +26,8 @@ def index():
 def ensure_index():
     c = client()
     n = index()
-    if c.indices.exists(index=n): return
+    if c.indices.exists(index=n):
+        return
     c.indices.create(index=n,
                      body={
                          'settings': {
@@ -101,12 +102,16 @@ def search(q,
            max_price=None):
     c = client()
     filters = []
-    if vendor: filters.append({'term': {'vendor': vendor}})
-    if color: filters.append({'term': {'colors': color}})
+    if vendor:
+        filters.append({'term': {'vendor': vendor}})
+    if color:
+        filters.append({'term': {'colors': color}})
     if min_price is not None or max_price is not None:
         r = {}
-        if min_price is not None: r['gte'] = min_price
-        if max_price is not None: r['lte'] = max_price
+        if min_price is not None:
+            r['gte'] = min_price
+        if max_price is not None:
+            r['lte'] = max_price
         filters.append({'range': {'price': r}})
     n = max(20, top_k * 5)
     lexical = c.search(index=index(),
@@ -128,7 +133,7 @@ def search(q,
                                    filters
                                }
                            }
-                       })['hits']['hits']
+    })['hits']['hits']
     vector = c.search(index=index(),
                       body={
                           'size': n,
@@ -140,7 +145,7 @@ def search(q,
                                   }
                               }
                           }
-                      })['hits']['hits']
+    })['hits']['hits']
     scores = {}
     src = {}
     for rank, h in enumerate(lexical, 1):
@@ -152,7 +157,8 @@ def search(q,
     out = []
     for pid, s in sorted(scores.items(), key=lambda x: x[1], reverse=True):
         x = src[pid]['_source']
-        if vendor and x.get('vendor') != vendor: continue
+        if vendor and x.get('vendor') != vendor:
+            continue
         if color and color.lower() not in [
                 str(v).lower() for v in x.get('colors', [])
         ]:
@@ -164,5 +170,6 @@ def search(q,
                                       or x['price'] > max_price):
             continue
         out.append({'score': s, 'product': x})
-        if len(out) >= top_k: break
+        if len(out) >= top_k:
+            break
     return out

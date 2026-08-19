@@ -11,9 +11,11 @@ summary_bp = Blueprint('summary', __name__)
 @summary_bp.get('/<external_id>/summary')
 def route(external_id):
     _, e = api_token_required()
-    if e: return jsonify(error=e[0]), e[1]
+    if e:
+        return jsonify(error=e[0]), e[1]
     p = Product.query.filter_by(external_id=external_id).first()
-    if not p: return jsonify(error='Product not found'), 404
+    if not p:
+        return jsonify(error='Product not found'), 404
     try:
         return jsonify(product_id=p.external_id,
                        title=p.title,

@@ -15,4 +15,4 @@ def login():
                                                     additional_claims={
                                                         'role': u.role,
                                                         'email': u.email
-                                                    }))
+    }))

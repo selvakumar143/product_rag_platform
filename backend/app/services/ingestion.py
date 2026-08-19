@@ -22,11 +22,12 @@ def lst(v):
 def ingest(raw):
     eid = str(raw.get('id', '')).strip()
     title = str(raw.get('title', '')).strip()
-    if not eid or not title: raise ValueError('id and title are required')
+    if not eid or not title:
+        raise ValueError('id and title are required')
     tags, colors, sizes = lst(raw.get('tags')), lst(raw.get('colors')), lst(
         raw.get('sizes'))
     clean = clean_html(raw.get('body_html'))
-    text = f'Product Title:\n{title}\nBrand:\n{raw.get("vendor","")}\nProduct Type:\n{raw.get("product_type","")}\nDescription:\n{clean}\nTags:\n{", ".join(tags)}'
+    text = f'Product Title:\n{title}\nBrand:\n{raw.get("vendor", "")}\nProduct Type:\n{raw.get("product_type", "")}\nDescription:\n{clean}\nTags:\n{", ".join(tags)}'
     p = Product.query.filter_by(external_id=eid).first() or Product(
         external_id=eid)
     db.session.add(p)
